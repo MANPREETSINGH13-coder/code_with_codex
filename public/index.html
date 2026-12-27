@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SaaS News Radar</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header><div class="brand"><span class="mark">R</span><span>News Radar</span></div><span id="connection" class="phase">Connecting…</span></header>
+  <main>
+    <section class="intro"><p class="eyebrow">WORKSPACE OVERVIEW</p><h1>SaaS News Radar</h1>
+      <p class="lead">Ranked software news, AI summaries and a two-hour email digest.</p></section>
+    <section class="metrics" aria-label="Workspace status">
+      <article><span>Database</span><strong id="database">Checking…</strong></article>
+      <article><span>News articles</span><strong id="articles">—</strong></article>
+      <article><span>Research runs</span><strong id="runs">—</strong></article>
+      <article><span>Active sources</span><strong id="sources">—</strong></article>
+    </section>
+    <section class="panel" aria-label="Automatic scheduler">
+      <div class="section-head"><div><p class="eyebrow">AUTOMATION</p><h2>Two-hour scheduler</h2></div>
+        <button id="toggle-scheduler" type="button" disabled>Loading…</button></div>
+      <p id="scheduler-detail" role="status">Checking schedule…</p>
+    </section>
+    <section class="panel"><div class="section-head"><div><p class="eyebrow">EMAIL DELIVERY</p><h2>Top 5 digest</h2></div>
+      <button id="send-digest" type="button" disabled>Send digest now</button></div>
+      <p id="digest-status" role="status">Checking configuration…</p>
+    </section>
+    <section class="panel"><div class="section-head"><div><p class="eyebrow">LATEST 24 HOURS</p><h2>Top 5 ranked stories</h2></div>
+      <div class="controls"><button id="analyze" type="button">Analyze</button><button id="collect" type="button">Collect news</button></div></div>
+      <p id="collection-status" role="status" aria-live="polite"></p>
+      <div id="feed" class="empty" aria-live="polite">Loading workspace…</div>
+    </section>
+    <section class="panel"><h2>Processing status</h2><p>Relevant stories are ranked and similar headlines grouped. Email requires AI and SMTP configuration.</p><p id="status" role="status"></p></section>
+    <section class="panel">
+      <p class="eyebrow">LOCAL CONFIGURATION</p><h2>AI and Gmail credentials</h2>
+      <p>Enter credentials here on this laptop. They stay in the running server process and are cleared when it stops. Local NLP remains available if Claude is unavailable.</p>
+      <form id="credentials">
+        <label>Anthropic API key <input id="ai-key" type="password" autocomplete="new-password" spellcheck="false" placeholder="Optional"></label>
+        <label>Gmail app password <input id="gmail-pass" type="password" autocomplete="new-password" spellcheck="false" placeholder="16 characters"></label>
+        <div class="controls"><button type="submit">Apply credentials</button><button id="verify-smtp" type="button">Verify Gmail</button></div>
+      </form>
+      <p id="credentials-status" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>
